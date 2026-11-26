@@ -1,0 +1,35 @@
+Pre-upload scan check, practice scans (local only, no paid calls). Run 2026-11-26.
+
+HARD (doubtful totals from bake-off 2): AP-174 AP-010 AP-072 AP-066 AP-028
+AP-174       WARNING  right_clipped
+             Tip: The right edge of the page looks cut off. Lay the page fully inside the scanner glass (or photo frame) with a margin on every side and rescan.
+AP-010       WARNING  blurry
+             Tip: This scan looks blurry. Hold the phone or scanner steady, make sure it is in focus, and scan again at 300 dpi.
+AP-072       WARNING  low_contrast
+             Tip: This scan looks faded or washed out. Rescan in greyscale or colour (not 'draft' mode) with the brightness turned down a little.
+AP-066       WARNING  right_clipped
+             Tip: The right edge of the page looks cut off. Lay the page fully inside the scanner glass (or photo frame) with a margin on every side and rescan.
+AP-028       WARNING  right_clipped
+             Tip: The right edge of the page looks cut off. Lay the page fully inside the scanner glass (or photo frame) with a margin on every side and rescan.
+
+5 of 5 scan(s) have a warning. Warnings never block an upload.
+
+CLEAN: AP-005 AP-007 AP-011 AP-013 AP-018
+AP-005       OK       no warnings
+AP-007       OK       no warnings
+AP-011       OK       no warnings
+AP-013       OK       no warnings
+AP-018       OK       no warnings
+
+0 of 5 scan(s) have a warning. Warnings never block an upload.
+
+Honest limits (read before relying on it):
+- The other three doubtful-totals scans: AP-094 warns (blurry: low resolution); AP-035 and AP-078 get NO warning.
+  AP-035's problem is a decimal-comma total (2.165,70), not image quality; a pixel check cannot see that.
+- AP-066 warns for the right edge (its black header bar runs off the page). Its real problem, fax speckle over
+  the totals, is not something this check measures. The warning is still useful; the reason given is partial.
+- AP-010's warning is mostly low resolution (page about 500 px wide); its red-on-yellow totals are not flagged as stamped.
+- Across all 150 practice scans: 45 of 150 get at least one warning (right edge 17, totals zone 15, blurry 10,
+  low contrast 7). The practice set was built to be hard, so expect a lower rate on everyday uploads; the
+  false-warning rate on live uploads is unknown until measured.
+- Thresholds were set from first principles and checked on the 150 practice scans only. Never on the held-back 40.

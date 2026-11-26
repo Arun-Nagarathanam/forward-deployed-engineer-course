@@ -1,0 +1,17 @@
+{
+  "name": "Example comparison (replace everything)",
+  "samples_folder": "samples/",
+  "prompt_file": "comparisons/prompt.md",
+  "key_column": "item_id",
+  "fields": ["supplier", "invoice_number", "invoice_date", "net", "vat", "total", "currency"],
+  "runs_per_model": 3,
+  "confidence_line": 0.9,
+  "answers_file": "/ABSOLUTE/PATH/OUTSIDE/THE/PROJECT/answers.csv",
+  "items_per_year": 7800,
+  "models": [
+    {"name": "model-one", "how_to_call": "describe how you reach it, never the key", "key_env": "NAME_OF_ENV_VARIABLE_OR_NONE",
+     "calls_per_item": 1, "share_of_items": 1, "price_per_call": null, "price_checked_on": null},
+    {"name": "model-two", "how_to_call": "describe how you reach it, never the key", "key_env": "NAME_OF_ENV_VARIABLE_OR_NONE",
+     "calls_per_item": 1, "share_of_items": 1, "price_per_call": null, "price_checked_on": null}
+  ]
+}

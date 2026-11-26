@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Invoice field review</title>
+<style>
+:root{--bg:#f5f4f0;--card:#fff;--ink:#1d2433;--mute:#5d6678;--line:#dcd9d0;--accent:#1f5fbf;--ok:#17703a;--okbg:#e3f3e8;--warn:#8a5a00;--warnbg:#fdf1d6;--bad:#a52424;--badbg:#fbe4e4;--info:#33507a;--infobg:#e6edf8}
+@media (prefers-color-scheme:dark){:root{--bg:#14171d;--card:#1d222b;--ink:#e8eaee;--mute:#a0a8b8;--line:#343b48;--accent:#7fb0ff;--ok:#7fd49b;--okbg:#17301f;--warn:#f0c26a;--warnbg:#3a2e12;--bad:#ff9d9d;--badbg:#3c1c1c;--info:#a9c4ee;--infobg:#1d2a40}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+header{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line);padding:12px 20px}
+header h1{margin:0;font-size:18px}
+.sub{color:var(--mute);font-size:13px;margin-top:2px}
+.stats{display:flex;gap:18px;flex-wrap:wrap;margin-top:8px;font-size:13px}
+.stats b{font-size:16px}
+main{max-width:1100px;margin:0 auto;padding:16px 20px 60px}
+#banner{margin:0 0 14px;padding:10px 14px;border-radius:8px;font-size:14px}
+.ro{background:var(--warnbg);color:var(--warn)} .live{background:var(--infobg);color:var(--info)}
+.inv{background:var(--card);border:1px solid var(--line);border-radius:10px;margin-bottom:22px;overflow:hidden}
+.invh{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:12px 16px;border-bottom:1px solid var(--line)}
+.invh h2{margin:0;font-size:17px}
+.sp{flex:1}
+.badge{font-size:12px;padding:2px 9px;border-radius:999px;border:1px solid var(--line);color:var(--mute);white-space:nowrap}
+.badge.ok{background:var(--okbg);color:var(--ok);border-color:transparent}
+.badge.bad{background:var(--badbg);color:var(--bad);border-color:transparent}
+.badge.warn{background:var(--warnbg);color:var(--warn);border-color:transparent}
+.badge.info{background:var(--infobg);color:var(--info);border-color:transparent}
+.fld{display:grid;grid-template-columns:minmax(260px,1fr) minmax(300px,1.2fr);gap:16px;padding:14px 16px;border-bottom:1px solid var(--line)}
+@media(max-width:760px){.fld{grid-template-columns:1fr}}
+.fld.done{opacity:.92}
+.fh{display:flex;gap:8px;align-items:center;margin-bottom:6px}
+.fh strong{font-size:15px}
+.scan{border:1px solid var(--line);border-radius:6px;background:#fff;overflow:auto;max-height:230px;text-align:center}
+.scan img{max-width:100%;display:block;margin:auto}
+.scan.whole img{max-width:none;width:150%}
+.cap{font-size:12px;color:var(--mute);margin-top:4px}
+a{color:var(--accent)}
+table.reads{width:100%;border-collapse:collapse;font-size:13px}
+table.reads th{text-align:left;color:var(--mute);font-weight:500;padding:3px 6px 3px 0}
+table.reads td{padding:3px 6px 3px 0;vertical-align:top;border-top:1px solid var(--line)}
+.val{font-family:ui-monospace,Menlo,monospace;font-size:14px}
+.why{font-size:12.5px;color:var(--mute);margin:6px 0}
+.prop{margin:8px 0;padding:8px 10px;background:var(--infobg);color:var(--ink);border-radius:6px;font-size:13.5px}
+.prop.none{background:var(--badbg)}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+button{font:inherit;font-size:14px;padding:6px 14px;border-radius:7px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button:disabled{opacity:.45;cursor:not-allowed}
+button.a{background:var(--ok);color:#fff;border-color:transparent}
+button.r{background:var(--bad);color:#fff;border-color:transparent}
+button.f{background:var(--accent);color:#fff;border-color:transparent}
+button.s{background:var(--ink);color:var(--bg);border-color:transparent}
+.ed{margin-top:8px;display:none;gap:6px;flex-direction:column}
+.ed.open{display:flex}
+.ed input{font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+.err{color:var(--bad);font-size:13px;margin-top:6px}
+details.def{padding:10px 16px}
+details.def summary{cursor:pointer;color:var(--mute);font-size:13.5px}
+.defrow{display:flex;gap:10px;align-items:center;padding:5px 0;border-top:1px solid var(--line);font-size:13.5px;flex-wrap:wrap}
+.defrow .l{width:120px;color:var(--mute)}
+.defrow .v{flex:1;min-width:140px}
+.foot{padding:12px 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:var(--bg)}
+.note{font-size:12.5px;color:var(--mute)}
+</style>
+</head>
+<body>
+<header>
+  <h1>Invoice field review</h1>
+  <div class="sub">Only doubtful fields need you. Everything else is approved by default and recorded as <em>default-approved (system owner)</em>. Nothing is posted from this page.</div>
+  <div class="stats" id="stats"></div>
+</header>
+<main>
+  <div id="banner"></div>
+  <div id="list"></div>
+</main>
+<script>
+const DATA = /*__BATCH__*/null;
+const LIVE = location.protocol === "http:" && location.hostname === "127.0.0.1";
+let ST = null;
+const el = (t, c, txt) => { const e = document.createElement(t); if (c) e.className = c; if (txt !== undefined) e.textContent = txt; return e; };
+const stKey = (s, f) => s + "|" + f;
+const open = new Set();
+
+async function api(path, body) {
+  const r = await fetch(path, {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(body)});
+  const j = await r.json();
+  if (!r.ok) throw new Error(j.error || "failed");
+  ST = j; render();
+}
+function initialState() {
+  const st = {fields: {}, signoff: {}};
+  DATA.batch.forEach(it => it.fields.forEach(f => st.fields[stKey(it.scan, f.field)] =
+    f.flagged ? {status: "pending"} : {status: "default", value: f.settled, actor: DATA.default_actor}));
+  return st;
+}
+function amt(s) { const n = parseFloat(String(s).replace(/,/g, "")); return isNaN(n) ? null : n; }
+function arithmetic(it) {
+  const v = n => { const s = ST.fields[stKey(it.scan, n)]; return s && s.value ? amt(s.value) : null; };
+  const a = v("net"), b = v("vat"), c = v("total");
+  if (a === null || b === null || c === null) return ["waiting: net, VAT or total not settled yet", "warn"];
+  return Math.abs(a + b - c) < 0.005 ? ["Net + VAT = Total: OK", "ok"] : ["Net + VAT ≠ Total: CHECK", "bad"];
+}
+function pill(s) {
+  const m = {pending: ["Needs your decision", "warn"], approved: ["Approved by " + DATA.reviewer, "ok"], refined: ["Refined by " + DATA.reviewer, "info"],
+             rejected: ["Rejected by " + DATA.reviewer, "bad"], default: ["default-approved (system owner)", ""]};
+  const [t, c] = m[s.status]; return el("span", "badge " + c, t);
+}
+function readsTable(f) {
+  const t = el("table", "reads"), h = el("tr");
+  ["Who read it", "What it read", "Conf."].forEach(x => h.append(el("th", "", x))); t.append(h);
+  if (!f.reads.length) { const r = el("tr"); r.append(el("td", "", "Nothing was read.")); t.append(r); }
+  f.reads.forEach(x => {
+    const r = el("tr"); r.append(el("td", "", x.who), el("td", "val", x.value), el("td", "", x.confidence == null ? "–" : x.confidence));
+    t.append(r);
+    if (x.reason) { const q = el("tr"); const c = el("td", "why", x.reason); c.colSpan = 3; q.append(c); t.append(q); }
+  });
+  return t;
+}
+function actions(it, f, s, signed) {
+  const box = el("div"); const k = stKey(it.scan, f.field), isDef = s.status === "default";
+  const err = el("div", "err"); const route = isDef ? "/api/change" : "/api/decision";
+  const go = body => api(route, {scan: it.scan, field: f.field, ...body}).catch(e => { err.textContent = e.message; });
+  const acts = el("div", "acts");
+  if (!isDef) { const b = el("button", "a", "Approve"); b.disabled = !LIVE || signed || !f.proposed || !f.proposed.complete || !!s.status.match(/^approved$/); b.onclick = () => go({action: "approve"}); acts.append(b); }
+  const rj = el("button", "r", "Reject"), rf = el("button", "f", "Refine");
+  rj.disabled = rf.disabled = !LIVE || signed;
+  const ed = el("div", "ed" + (open.has(k) ? " open" : ""));
+  const val = el("input"); val.placeholder = "Value as printed (e.g. 6,543.11 or 22/08/2026)"; val.setAttribute("aria-label", "Refined value");
+  const why = el("input"); why.placeholder = "Why (required)"; why.setAttribute("aria-label", "Reason");
+  const row = el("div", "acts"); const ok = el("button", "f", "Save"), no = el("button", "", "Cancel");
+  row.append(ok, no); ed.append(val, why, row);
+  let mode = null;
+  rf.onclick = () => { mode = "refine"; val.style.display = ""; open.add(k); ed.classList.add("open"); val.focus(); };
+  rj.onclick = () => { mode = "reject"; val.style.display = "none"; open.add(k); ed.classList.add("open"); why.focus(); };
+  no.onclick = () => { open.delete(k); ed.classList.remove("open"); };
+  ok.onclick = () => go({action: mode || "refine", value: val.value, reason: why.value});
+  if (open.has(k)) { mode = "refine"; }
+  acts.append(rj, rf); box.append(acts, ed, err); return box;
+}
+function fieldRow(it, f, signed) {
+  const s = ST.fields[stKey(it.scan, f.field)];
+  const row = el("div", "fld" + (s.status !== "pending" ? " done" : ""));
+  const left = el("div"), right = el("div");
+  const sc = el("div", "scan" + (f.crop ? "" : " whole")), im = el("img"); im.src = f.crop || it.full; im.alt = f.crop ? "Cropped scan of the totals block" : "Whole scan"; sc.append(im);
+  const cap = el("div", "cap");
+  cap.append(document.createTextNode(f.crop ? "Cropped scan: totals block. " : "No crop for this field yet, so the whole scan is shown. "));
+  const a = el("a", "", "Open full scan"); a.href = it.full; a.target = "_blank"; a.rel = "noopener"; cap.append(a);
+  left.append(sc, cap);
+  const fh = el("div", "fh"); fh.append(el("strong", "", f.label), pill(s));
+  right.append(fh, readsTable(f), el("div", "why", "Why it is here: " + f.why));
+  const p = el("div", "prop" + (f.proposed ? "" : " none"));
+  const pr = f.proposed;
+  p.className = "prop" + (pr && pr.complete ? "" : " none");
+  p.textContent = pr && pr.complete ? "Approve would enter: " + pr.value + " (from " + pr.from + ")"
+    : pr ? "Best read so far is \"" + pr.value + "\" (" + pr.from + "), but it is incomplete, so it cannot be approved. Refine with the full value you can see, or Reject to leave the cell blank."
+    : "Nothing readable to approve. Refine with the value you read, or Reject to leave the cell blank.";
+  if (s.status === "pending" || s.status === "approved") right.append(p);
+  if (s.value != null && s.status !== "pending") right.append(el("div", "why", "Entered in the workbook: " + (s.value || "(blank)") + (s.reason ? "  —  " + s.reason : "")));
+  if (s.status === "rejected") right.append(el("div", "why", "Cell left blank in the workbook."));
+  right.append(actions(it, f, s, signed));
+  row.append(left, right); return row;
+}
+function render() {
+  const list = document.getElementById("list"); list.replaceChildren();
+  let flagged = 0, decided = 0, signedN = 0;
+  DATA.batch.forEach(it => {
+    const signed = !!ST.signoff[it.scan];
+    const card = el("section", "inv"), h = el("div", "invh");
+    const [at, ac] = arithmetic(it);
+    h.append(el("h2", "", it.scan), el("span", "badge " + ac, at), el("span", "sp"));
+    if (it.bank_routed) h.append(el("span", "badge info", it.bank_routed + " bank field(s) go to the Finance Manager, not shown here"));
+    const fl = it.fields.filter(f => f.flagged), pend = fl.filter(f => ST.fields[stKey(it.scan, f.field)].status === "pending");
+    flagged += fl.length; decided += fl.length - pend.length; if (signed) signedN++;
+    card.append(h);
+    fl.forEach(f => card.append(fieldRow(it, f, signed)));
+    const dets = el("details", "def"), defs = it.fields.filter(f => !f.flagged);
+    dets.append(el("summary", "", defs.length + " default-approved fields (open to check or change one)"));
+    defs.forEach(f => {
+      const s = ST.fields[stKey(it.scan, f.field)], r = el("div", "defrow");
+      r.append(el("span", "l", f.label), el("span", "v val", s.value || "(blank)"), pill(s));
+      const c = el("button", "", "Change"); c.disabled = !LIVE || signed || s.status !== "default";
+      c.onclick = () => { open.add(stKey(it.scan, f.field)); render(); };
+      r.append(c); dets.append(r);
+      if (open.has(stKey(it.scan, f.field))) { const w = el("div"); w.style.width = "100%"; w.append(actions(it, f, s, signed)); dets.append(w); dets.open = true; }
+    });
+    card.append(dets);
+    const foot = el("div", "foot"), sb = el("button", "s", signed ? "Signed off" : "Sign off this invoice");
+    sb.disabled = !LIVE || signed || (DATA.require_flagged_decided && pend.length > 0);
+    const err = el("span", "err"); sb.onclick = () => api("/api/signoff", {scan: it.scan}).catch(e => err.textContent = e.message);
+    foot.append(sb, el("span", "note", signed ? "Signed off by " + ST.signoff[it.scan].by + " at " + ST.signoff[it.scan].at + ". Not posted: a person posts later." :
+      pend.length ? pend.length + " flagged field(s) still need a decision before you can sign off." : "Sign-off marks this row ready for a person to post. It does not post anything."), err);
+    card.append(foot); list.append(card);
+  });
+  document.getElementById("stats").replaceChildren(
+    ...[["Invoices", DATA.batch.length], ["Flagged fields", flagged], ["Decided", decided], ["Still to decide", flagged - decided], ["Signed off", signedN]].map(([k, v]) => {
+      const d = el("div"); const b = el("b", "", v); d.append(b, document.createTextNode(" " + k)); return d; }));
+}
+async function start() {
+  const b = document.getElementById("banner");
+  if (LIVE) {
+    ST = await (await fetch("/api/state")).json();
+    b.className = "live"; b.id = "banner"; b.textContent = "Live: every decision is written straight into the practice entry workbook and the audit log." + (DATA.seed_notice ? " " + DATA.seed_notice : "");
+  } else {
+    ST = initialState();
+    b.className = "ro"; b.textContent = "Read-only preview (opened as a file). Start the local server and open http://127.0.0.1:8765/ to make decisions that are saved.";
+  }
+  render();
+}
+start();
+</script>
+</body>
+</html>

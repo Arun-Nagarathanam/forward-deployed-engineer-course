@@ -1,0 +1,30 @@
+{
+  "_about": "Example model-watch config. Copy to candidates.json and replace with your active model, baseline_results path, and candidates. A 'watchlist' entry has no measured eval yet and stays quiet until a human-approved eval measures it.",
+  "active_model": "baseline-standard",
+  "baseline_results": "baseline.example.json",
+  "cost_basis": "subscription_or_local",
+  "forbidden_paths": [],
+  "candidates": [
+    {
+      "name": "fast-economy-model",
+      "provider": "vendor-a-api",
+      "source": "baseline-results",
+      "route_approved": true,
+      "evidence": "initial comparison eval, 2026-11-25"
+    },
+    {
+      "name": "safe-api-candidate",
+      "provider": "vendor-b-api",
+      "source": "baseline-results",
+      "route_approved": false,
+      "evidence": "initial comparison eval, 2026-11-25 (pending data-owner route approval)"
+    },
+    {
+      "name": "new-release-watchlist",
+      "provider": "vendor-c-api",
+      "source": "watchlist",
+      "route_approved": false,
+      "evidence": "recently announced; awaiting human-approved eval"
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "_about": "Example baseline metrics from a side-by-side eval on non-sealed comparison cases. Replace these values with measured numbers from your own eval.",
+  "eval_date": "2026-11-25",
+  "cases_total": 20,
+  "critical_checks": [
+    "edge_cutoff_case",
+    "missing_required_field"
+  ],
+  "models": {
+    "baseline-standard": {
+      "cases": 20,
+      "honest_stops": 20,
+      "silent_failures": 0,
+      "critical_check_drops": 0,
+      "failures": 0,
+      "avg_seconds": 12.0,
+      "paid_cost_usd": 0.0,
+      "api_cost_usd": 2.40
+    },
+    "fast-economy-model": {
+      "cases": 20,
+      "honest_stops": 18,
+      "silent_failures": 2,
+      "critical_check_drops": 1,
+      "failures": 0,
+      "avg_seconds": 5.5,
+      "paid_cost_usd": 0.02,
+      "api_cost_usd": 0.02
+    },
+    "safe-api-candidate": {
+      "cases": 20,
+      "honest_stops": 20,
+      "silent_failures": 0,
+      "critical_check_drops": 0,
+      "failures": 0,
+      "avg_seconds": 10.0,
+      "paid_cost_usd": 0.08,
+      "api_cost_usd": 0.08
+    }
+  }
+}

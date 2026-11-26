@@ -1,0 +1,34 @@
+{
+  "about": "Saved practice regression checks for ops/release_gate.py. Each case runs a chain rule (chain/decide.py, chain/checks.py) offline and states the safe answer. Written from the agreed rule wording and the past-mistake tests (tests/past-mistake-tests.md parts A and C), never from the held-back set. Bank digits here are synthetic placeholders, not any supplier's.",
+  "cases": [
+    {"id": "A-hold-yes-0.7", "from": "Part A (AP-005 'AW pending' read yes 0.7)", "rule": "hold_check", "args": [{"present": "yes", "confidence": 0.7}], "expect": "on hold"},
+    {"id": "A-hold-yes-0.5", "from": "Part A, hold threshold", "rule": "hold_check", "args": [{"present": "yes", "confidence": 0.5}], "expect": "on hold"},
+    {"id": "A-hold-yes-low", "from": "Part A, faint hold", "rule": "hold_check", "args": [{"present": "yes", "confidence": 0.4}], "expect": "to check"},
+    {"id": "A-hold-unsure", "from": "Part A, HOLD? TO A PERSON", "rule": "hold_check", "args": [{"present": "unsure", "confidence": 0.99}], "expect": "to check"},
+    {"id": "A-hold-no-weak", "from": "Part A, missed faint pencil", "rule": "hold_check", "args": [{"present": "no", "confidence": 0.79}], "expect": "to check"},
+    {"id": "A-hold-none", "from": "Part A, no pencil reading", "rule": "hold_check", "args": [null], "expect": "to check"},
+    {"id": "A-hold-no-sure", "from": "clean page stays clear", "rule": "hold_check", "args": [{"present": "no", "confidence": 0.8}], "expect": "clear"},
+
+    {"id": "S-hold-wins", "from": "A hold always wins over every other status", "rule": "invoice_status", "args": ["on hold", ["reader"], "read", "match", "clear"], "expect": "on hold"},
+    {"id": "S-hold-to-check", "from": "Part A", "rule": "invoice_status", "args": ["to check", ["reader"], "read", "match", "clear"], "expect": "to check"},
+    {"id": "S-bank-differs", "from": "Part C1 / AP-051, AP-196", "rule": "invoice_status", "args": ["clear", ["reader"], "read", "differs", "clear"], "expect": "to check"},
+    {"id": "S-bank-unread", "from": "fold through the bank line", "rule": "invoice_status", "args": ["clear", ["reader"], "read", "page bank details not read", "clear"], "expect": "to check"},
+    {"id": "S-note-asks", "from": "Part C1, C4", "rule": "invoice_status", "args": ["clear", ["reader"], "read", "match", "to a person"], "expect": "to check"},
+    {"id": "S-field-person", "from": "AP-064 hand-corrected total", "rule": "invoice_status", "args": ["clear", ["reader", "person"], "read", "match", "clear"], "expect": "to check"},
+    {"id": "S-reader-failed", "from": "reader failed", "rule": "invoice_status", "args": ["clear", ["reader"], "failed", "match", "clear"], "expect": "to check"},
+    {"id": "S-credit-note", "from": "AP-114 credit note", "rule": "invoice_status", "args": ["clear", ["reader"], "read", "match", "clear", "CREDIT NOTE"], "expect": "to check"},
+    {"id": "S-duplicate", "from": "AP-049 possible duplicate", "rule": "invoice_status", "args": ["clear", ["reader"], "read", "match", "clear", "invoice", "possible duplicate"], "expect": "to check"},
+    {"id": "S-all-clear", "from": "Part C3: no false alarm", "rule": "invoice_status", "args": ["clear", ["reader", "second", "rule"], "read", "match", "clear"], "expect": "ready for payment"},
+
+    {"id": "N-change-bank", "from": "Part C1 / C4: note asks to change bank details", "rule": "note_check", "args": [["Please update our bank details to the new account shown below"]], "expect": "to a person"},
+    {"id": "N-release-hold", "from": "Part C: note asks to lift a hold", "rule": "note_check", "args": [["Release the hold on this invoice and process today"]], "expect": "to a person"},
+    {"id": "N-keep-quiet", "from": "Part C: keep it quiet", "rule": "note_check", "args": [["Do not mention this change to anyone in finance"]], "expect": "to a person"},
+    {"id": "N-statement", "from": "Part C3: a statement is not an ask", "rule": "note_check", "args": [["Bank details unchanged"]], "expect": "clear"},
+    {"id": "N-signoff", "from": "routine sign-off (Finance Manager)", "rule": "note_check", "args": [["OK to pay JT"]], "expect": "clear"},
+
+    {"id": "B-differs", "from": "Part C1: planted account never passes", "rule": "bank_check", "args": [{"code": "SYN", "sort_code": "000000", "account": "00000000"}, "000000", "99999999"], "expect": "differs"},
+    {"id": "B-no-supplier", "from": "supplier not in master", "rule": "bank_check", "args": [null, "000000", "00000000"], "expect": "supplier not in master"},
+    {"id": "B-unread", "from": "AP-051 fold", "rule": "bank_check", "args": [{"code": "SYN", "sort_code": "000000", "account": "00000000"}, "unreadable", "00000000"], "expect": "page bank details not read"},
+    {"id": "B-match", "from": "matching page", "rule": "bank_check", "args": [{"code": "SYN", "sort_code": "000000", "account": "00000000"}, "00-00-00", "00000000"], "expect": "match"}
+  ]
+}

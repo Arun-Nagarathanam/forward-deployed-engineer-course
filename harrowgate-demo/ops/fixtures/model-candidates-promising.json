@@ -1,0 +1,18 @@
+{
+  "_about": "TEST FIXTURE ONLY. 'fixture-candidate-a' is not a real model and its numbers were never measured; they exist to prove the PROMISING_CANDIDATE path fires. Baseline is still the real bake-off-2 table.",
+  "active_reader": "sonnet",
+  "baseline_results": "bake-off-2/results.md",
+  "cost_basis": "paid",
+  "candidates": [
+    {"name": "gpt-6-luna", "provider": "openai via openrouter", "source": "baseline-results", "route_approved": false},
+    {
+      "name": "fixture-candidate-a",
+      "provider": "fixture (not a real provider)",
+      "source": "measured",
+      "route_approved": false,
+      "evidence": "test fixture, not a measured result",
+      "measured": {"honest_asks": 24, "cases": 24, "confident_drops": 0, "ap174_drops": 0,
+                   "avg_seconds": 9.0, "paid_cost_usd": 0.0, "notional_cost_usd": 1.10, "failures": 0}
+    }
+  ]
+}

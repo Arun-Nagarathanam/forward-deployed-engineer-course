@@ -1,0 +1,11 @@
+{
+  "_note": "TEMPLATE. Seeded checks stay OFF until a person fills this in from the signed written agreement: agreement_id, signed_on, named_readers, and signed=true. Claude does not fill these in.",
+  "agreement_id": null,
+  "signed": false,
+  "signed_on": null,
+  "named_readers": [],
+  "seed_rate": 0.10,
+  "max_batch_invoices": 30,
+  "rng_seed": 20261125,
+  "page_notice": "This batch includes seeded test items agreed in writing. They are not marked. Treat every invoice as real. Test items can never reach Excel."
+}

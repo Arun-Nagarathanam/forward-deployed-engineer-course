@@ -1,0 +1,12 @@
+.DS_Store
+__pycache__/
+*.py[cod]
+*.pyo
+.env
+.env.*
+.venv/
+venv/
+*.tmp
+harrowgate-demo/ops/gate-log.jsonl
+harrowgate-demo/review/work/
+harrowgate-demo/review/out/

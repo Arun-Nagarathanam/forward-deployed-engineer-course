@@ -1,0 +1,13 @@
+{
+  "_about": "Model watch input. Numbers for 'baseline-results' candidates are read from baseline_results, never retyped here. A watchlist entry has no numbers until a person-approved bake-off measures it; it stays quiet until then.",
+  "active_reader": "sonnet",
+  "active_reader_role": "second read of fields under 0.9 (claude -p), since 2026-11-25",
+  "baseline_results": "bake-off-2/results.md",
+  "cost_basis": "paid",
+  "candidates": [
+    {"name": "haiku",            "provider": "anthropic (claude -p)", "source": "baseline-results", "route_approved": true,  "evidence": "bake-off-2, 2026-11-25"},
+    {"name": "gemini-3.8-flash", "provider": "google via kie",        "source": "baseline-results", "route_approved": false, "evidence": "bake-off-2, 2026-11-25 (one-off route, not for the chain)"},
+    {"name": "gpt-6-luna",       "provider": "openai via openrouter", "source": "baseline-results", "route_approved": false, "evidence": "bake-off-2, 2026-11-25 (one-off route, not for the chain)"},
+    {"name": "gpt-6.1-terra",    "provider": "openai via openrouter", "source": "baseline-results", "route_approved": false, "evidence": "bake-off-2, 2026-11-25 (one-off route, not for the chain)"}
+  ]
+}
