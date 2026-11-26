@@ -155,7 +155,7 @@ function fieldRow(it, f, signed) {
     : pr ? "Best read so far is \"" + pr.value + "\" (" + pr.from + "), but it is incomplete, so it cannot be approved. Refine with the full value you can see, or Reject to leave the cell blank."
     : "Nothing readable to approve. Refine with the value you read, or Reject to leave the cell blank.";
   if (s.status === "pending" || s.status === "approved") right.append(p);
-  if (s.value != null && s.status !== "pending") right.append(el("div", "why", "Entered in the workbook: " + (s.value || "(blank)") + (s.reason ? "  —  " + s.reason : "")));
+  if (s.value != null && s.status !== "pending") right.append(el("div", "why", "Entered in the workbook: " + (s.value || "(blank)") + (s.reason ? " | " + s.reason : "")));
   if (s.status === "rejected") right.append(el("div", "why", "Cell left blank in the workbook."));
   right.append(actions(it, f, s, signed));
   row.append(left, right); return row;
