@@ -196,7 +196,23 @@ See [`skills/README.md`](./skills/README.md) for installation instructions acros
 
 ## About the Author
 
-**Arun Nagarathanam** builds practical AI engineering systems and teaches applied software and AI workflows to over **200,000 learners on Udemy**.
+<table>
+  <tr>
+    <td width="112" align="center" valign="middle">
+      <a href="https://aruntastic.com/about/">
+        <img src="docs/images/arun-nagarathanam.png" width="96" height="96" alt="Arun Nagarathanam" />
+      </a>
+    </td>
+    <td valign="middle">
+      <strong>Arun Nagarathanam</strong><br />
+      Teaches practical AI deployment, agentic workflows, and search strategy to over <strong>200,000 learners worldwide</strong>.<br /><br />
+      <a href="https://aruntastic.com/courses/">Courses &amp; AI Training</a> &nbsp;|&nbsp;
+      <a href="https://aruntastic.com/resources/library/">Student Resource Library</a> &nbsp;|&nbsp;
+      <a href="https://www.udemy.com/user/arun-nagarathanam/">Udemy Profile</a> &nbsp;|&nbsp;
+      <a href="https://www.linkedin.com/in/arun-nagarathanam/">LinkedIn</a>
+    </td>
+  </tr>
+</table>
 
 ## License
 
