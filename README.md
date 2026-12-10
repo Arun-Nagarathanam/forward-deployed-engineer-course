@@ -95,7 +95,7 @@ All 113 unit tests and the seeded-error batch audit run offline in under 10 seco
 ### 1. Clone and install lightweight Python test dependencies
 
 ```bash
-git clone https://github.com/inspirearun/forward-deployed-engineer-course.git
+git clone https://github.com/Arun-Nagarathanam/forward-deployed-engineer-course.git
 cd forward-deployed-engineer-course
 python3 -m pip install numpy pillow openpyxl
 ```
@@ -194,6 +194,15 @@ See [`skills/README.md`](./skills/README.md) for installation instructions acros
 
 ---
 
+## 6. Go Deeper
+
+This open-source repository is the engineering companion to **Forward Deployed Engineer: Get AI Used, Not Just Built** on Udemy, covering discovery, skepticism testing, blind model bake-offs, prompt-injection hardening, human review queues, handover runbooks, and proof-led FDE positioning.
+
+- **[View the full course on Udemy](https://www.udemy.com/course/forward-deployed-engineer-ai-agents/?referralCode=6A30543A61197A6340CA)** (direct instructor link)
+- **[Request early-access cohort availability](https://aruntastic.com/beta/fde?src=github-fde)** (delivered privately by email so scrapers do not drain open seats)
+
+---
+
 ## About the Author
 
 <table>
@@ -209,7 +218,8 @@ See [`skills/README.md`](./skills/README.md) for installation instructions acros
       <a href="https://aruntastic.com/courses/">Courses &amp; AI Training</a> &nbsp;|&nbsp;
       <a href="https://aruntastic.com/resources/library/">Student Resource Library</a> &nbsp;|&nbsp;
       <a href="https://www.udemy.com/user/arun-nagarathanam/">Udemy Profile</a> &nbsp;|&nbsp;
-      <a href="https://www.linkedin.com/in/arun-nagarathanam/">LinkedIn</a>
+      <a href="https://www.linkedin.com/in/arun-nagarathanam/">LinkedIn</a> &nbsp;|&nbsp;
+      <a href="https://x.com/inspirearun">X (@inspirearun)</a>
     </td>
   </tr>
 </table>
